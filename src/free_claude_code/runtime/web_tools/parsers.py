@@ -122,7 +122,7 @@ def text_encoding(charset: str | None) -> str:
             name = codecs.lookup(charset).name
             _ = b"a".decode(name, "replace")  # rejects non-text codecs such as base64
             return name
-        except LookupError, ValueError:
+        except (LookupError, ValueError):
             pass
     return "utf-8"
 

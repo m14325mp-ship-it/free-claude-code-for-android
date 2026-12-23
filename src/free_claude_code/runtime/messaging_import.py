@@ -40,7 +40,7 @@ def read_legacy(path: Path) -> LegacyData:
         raw = load_json_value(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
         return LegacyData(outcome="absent")
-    except OSError, UnicodeError, ValueError:
+    except (OSError, UnicodeError, ValueError):
         return LegacyData(outcome="unreadable", skipped=1)
     if not isinstance(raw, dict):
         return LegacyData(outcome="unreadable", skipped=1)
@@ -62,7 +62,7 @@ def read_legacy(path: Path) -> LegacyData:
         try:
             normalized = normalize_tree_snapshot(snapshot)
             result.trees[normalized.identity] = normalized
-        except KeyError, TypeError, ValueError:
+        except (KeyError, TypeError, ValueError):
             result.reject()
     messages = raw.get("managed_messages", raw.get("message_log", {}))
     if not isinstance(messages, dict):
@@ -120,7 +120,7 @@ def _try_import(
         cursor = write()
         if cursor is not None:
             cursor.close()
-    except sqlite3.IntegrityError, UnicodeEncodeError:
+    except (sqlite3.IntegrityError, UnicodeEncodeError):
         connection.execute("ROLLBACK TO legacy_record").close()
         connection.execute("RELEASE legacy_record").close()
         return False

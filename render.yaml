@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: free-claude-code-android-backend
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: FCC_OPEN_BROWSER
+        value: "false"
+      - key: PROXY_AUTH_ENABLED
+        value: "true"
+      - key: ANTHROPIC_AUTH_TOKEN
+        sync: false
+      - key: HOME
+        value: /var/data
+    disk:
+      name: fcc-data
+      mountPath: /var/data
+      sizeGB: 1

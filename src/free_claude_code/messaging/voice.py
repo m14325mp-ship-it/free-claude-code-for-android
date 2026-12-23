@@ -308,7 +308,7 @@ class PendingVoiceRegistry:
         for task in tasks:
             try:
                 await task
-            except asyncio.CancelledError, Exception:
+            except (asyncio.CancelledError, Exception):
                 continue
             except BaseException as error:
                 if fatal_error is None:

@@ -94,7 +94,7 @@ def disconnect_integrations(paths: IntegrationPaths | None = None) -> None:
         paths = IntegrationPaths.current()
     try:
         settings = _connection_settings(paths.env)
-    except OSError, ValueError:
+    except (OSError, ValueError):
         raise IntegrationCleanupError(
             "Could not read FCC's connection settings. Correct the managed config "
             "or disconnect the integrations manually before uninstalling."
@@ -153,7 +153,7 @@ def disconnect_integrations(paths: IntegrationPaths | None = None) -> None:
     for name, operation in operations:
         try:
             _ = operation()
-        except OSError, ValueError:
+        except (OSError, ValueError):
             raise IntegrationCleanupError(
                 f"Could not disconnect {name}. Check its local settings and permissions, "
                 "close the app, then retry. If its connection details changed, disconnect "

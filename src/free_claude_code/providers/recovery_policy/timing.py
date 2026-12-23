@@ -52,7 +52,7 @@ def retry_after_seconds(value: object, *, now: datetime) -> float | None:
     except ValueError:
         try:
             retry_at = parsedate_to_datetime(stripped)
-        except TypeError, ValueError, OverflowError:
+        except (TypeError, ValueError, OverflowError):
             return None
         if retry_at.utcoffset() is None:
             retry_at = retry_at.replace(tzinfo=UTC)

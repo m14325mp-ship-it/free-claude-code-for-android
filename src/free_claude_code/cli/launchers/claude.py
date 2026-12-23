@@ -44,7 +44,7 @@ def _bypassing_settings(base_env: Mapping[str, str]) -> list[str]:
     ):
         try:
             document = read_json(path)
-        except OSError, ValueError:
+        except (OSError, ValueError):
             continue  # Claude ignores a missing or invalid settings file too.
         env = document.get("env") if isinstance(document, dict) else None
         if isinstance(env, dict):
